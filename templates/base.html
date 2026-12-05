@@ -1,13 +1,15 @@
-<!DOCTYPE html>
+{% load static %} <!-- permette di raggiungere i file static tramite django senza inserire la path completa o totalmente esatta -->
+
 <html lang="it">
 <head>
-    {% load static %} <!-- permette di raggiungere i file static tramite django senza inserire la path completa o totalmente esatta -->
     <link rel="stylesheet" href="{% static 'vendor/bootstrap/css/bootstrap.min.css' %}">
+    {% block extra_css %}{% endblock %}
     <meta charset="UTF-8">
       <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>SuQueLmobile</title>
+    <title>{% block title %}SuQuelMobile{% endblock %}</title>
+
 </head>
 <body>
-
+    {% block content %}{% endblock %}
 </body>
 </html>

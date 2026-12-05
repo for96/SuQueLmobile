@@ -118,21 +118,20 @@ path('login/', ..., name='login')
 
 Gli URL di login e logout verranno definiti in `accounts/urls.py` e inclusi da `config/urls.py`. La pagina iniziale `/` dovrà richiedere l'accesso e reindirizzare al login chi non è autenticato.
 
-## 8. Modello dipendente e prima migrazione
+## 8. Primo login con un account
 
-Prima di creare le tabelle, definire il modello `Employee` in `accounts/models.py` e impostare `AUTH_USER_MODEL` in `config/settings.py`. Questa scelta va fatta prima della prima migrazione.
+Per il primo prototipo non serve scrivere un modello utente personalizzato: Django include già il modello `User` e il sistema di autenticazione. Il file `accounts/models.py` può rimanere vuoto finché non servono dati dipendente aggiuntivi.
 
-Poi, dalla root:
+Dalla root, creare le tabelle standard e un account locale per provare il login:
 
 ```bash
-python manage.py makemigrations accounts
 python manage.py migrate
 python manage.py createsuperuser
 ```
 
-`makemigrations` genera i file che descrivono le modifiche ai modelli. `migrate` applica tali modifiche al database e crea le tabelle. `createsuperuser` crea un primo account tecnico: le password vengono gestite dal sistema di autenticazione di Django, non salvate in chiaro.
+`migrate` applica le migrazioni già fornite da Django e crea il database SQLite e le tabelle di autenticazione/sessione. `createsuperuser` inserisce un account di prova; Django memorizza la password come hash, non in chiaro. In seguito si possono creare normali account dipendente dall'area amministrativa. Non serve una registrazione pubblica.
 
-Per un software interno non serve una registrazione pubblica: gli account dei dipendenti vengono creati da chi gestisce il sistema o dall'area amministrativa.
+Non occorre eseguire `makemigrations` finché non vengono aggiunti modelli propri. Se in seguito serve memorizzare dati anagrafici del dipendente, si può creare un modello `Employee` collegato all'utente Django senza sostituire il sistema di autenticazione.
 
 ## 9. Avviare il server locale
 

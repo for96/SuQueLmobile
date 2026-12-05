@@ -1,10 +1,80 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <title>Title</title>
-</head>
-<body>
+{% extends "base.html" %}
 
-</body>
-</html>
+{% block title %}Accesso | SuQuelMobile{% endblock %}
+
+{% block extra_css %}
+<style>
+    .form-signin {
+        max-width: 330px;
+        padding: 1rem;
+    }
+
+    .form-signin .form-floating:focus-within {
+        z-index: 2;
+    }
+
+    .form-signin input[type="text"] {
+        margin-bottom: -1px;
+        border-bottom-right-radius: 0;
+        border-bottom-left-radius: 0;
+    }
+
+    .form-signin input[type="password"] {
+        margin-bottom: 10px;
+        border-top-left-radius: 0;
+        border-top-right-radius: 0;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<main class="min-vh-100 d-flex align-items-center py-4 bg-body-tertiary">
+  <div class="form-signin w-100 m-auto">
+    <form method="post" action="{% url 'login' %}">
+      {% csrf_token %}
+      <input type="hidden" name="next" value="{{ next }}">
+
+      <h1 class="h3 mb-3 fw-normal text-center">Accedi</h1>
+
+      {% if form.non_field_errors %}
+        <div class="alert alert-danger" role="alert">
+          {{ form.non_field_errors }}
+        </div>
+      {% endif %}
+
+      <div class="form-floating">
+        <input
+          type="text"
+          class="form-control"
+          id="floatingUsername"
+          name="username"
+          placeholder="Nome utente"
+          autocomplete="username"
+          autofocus
+          required
+        >
+        <label for="floatingUsername">Nome utente</label>
+      </div>
+
+      <div class="form-floating">
+        <input
+          type="password"
+          class="form-control"
+          id="floatingPassword"
+          name="password"
+          placeholder="Password"
+          autocomplete="current-password"
+          required
+        >
+        <label for="floatingPassword">Password</label>
+      </div>
+
+      <button class="btn btn-primary w-100 py-2" type="submit">
+        Accedi
+      </button>
+
+      <p class="mt-5 mb-3 text-body-secondary text-center">SuQuelMobile</p>
+    </form>
+  </div>
+</main>
+{% endblock %}
